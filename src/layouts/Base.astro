@@ -11,8 +11,12 @@ interface Props {
   /** 白板頁自己處理版面，不要頁首頁尾 */
   bare?: boolean;
   current?: "home" | "course" | "board";
+  /** 這一頁已經搬家：打開就跳到新的課程頁 */
+  moved?: boolean;
 }
-const { title, description = site.tagline, darkHead = false, bare = false, current } = Astro.props;
+const { title, description = site.tagline, darkHead = false, bare = false, current, moved = false } = Astro.props;
+// 2026-12 起課程搬到 Bob 的學習森林：線上課 90 分鐘＋實體工作坊（Zotero、ZotMax、Obsidian）
+const NEW_HOME = "https://bobyu89.github.io/personal-website/workshop/obsidian/";
 const courses = {
   course: {
     name: "Obsidian 研究筆記課",
@@ -39,6 +43,8 @@ const fullTitle = title && !title.includes(titleSite) ? `${title}｜${titleSite}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {moved && <meta http-equiv="refresh" content={`0; url=${NEW_HOME}`} />}
+    {moved && <link rel="canonical" href={NEW_HOME} />}
     <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -50,8 +56,28 @@ const fullTitle = title && !title.includes(titleSite) ? `${title}｜${titleSite}
         if (JSON.parse(localStorage.getItem("lb:role")) === "b") document.documentElement.dataset.role = "b";
       } catch {}
     </script>
+      <style is:global>
+      .moved-bar {
+        margin: 0;
+        padding: 0.6rem 1rem;
+        text-align: center;
+        background: #0b7a70;
+        color: #fff;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+      .moved-bar a {
+        color: #fff;
+        font-weight: 700;
+        text-decoration: underline;
+      }
+    </style>
   </head>
   <body data-course="obsidian">
+    <p class="moved-bar">
+      {moved ? "這門課搬家了，正在帶你過去：" : "這門課的新版在 Bob 的學習森林："}
+      <a href={NEW_HOME}>Obsidian 研究筆記課（線上課＋實體工作坊）→</a>
+    </p>
     {
       !bare && (
         <header class:list={["site-head", { "in-course": course }]}>
