@@ -1,0 +1,1346 @@
+---
+import Base from "../../layouts/Base.astro";
+import Art from "../../components/Art.astro";
+import { obsidianCourse } from "../../data/site";
+import { roles } from "../../data/course";
+import {
+  liveMeta,
+  liveAgenda,
+  demoPapers,
+  toolCompare,
+  linkWorthy,
+  propRules,
+  draftAnatomy,
+  inpersonPrep,
+  privacyRedlines,
+} from "../../data/live-session";
+import { url } from "../../lib/url";
+---
+
+<Base
+  bare
+  title={`線上課投影｜${liveMeta.title}`}
+  description="Obsidian 研究筆記課 60 分鐘線上示範課的投影頁：先看終點、Obsidian 是什麼、連結、結構、輸出，以及實體課前準備。"
+>
+  <main class="live" data-live>
+    <div class="topbar" aria-hidden="true"><i data-progress></i></div>
+    <nav class="live-nav" aria-label="投影控制">
+      <a class="home" href={url("/")}>課程首頁</a>
+      <a class="home" href={url("/prep/")} target="_blank" rel="noopener">課前準備</a>
+      <button type="button" data-prev aria-label="上一頁">←</button>
+      <output data-count aria-live="polite">1 / 28</output>
+      <button type="button" data-next aria-label="下一頁">→</button>
+    </nav>
+
+    <!-- 1. 封面 -->
+    <section class="panel cover">
+      <div class="inner">
+        <Art name="thinking-face" size={130} rotate={7} class="pin cover-art" />
+        <h1>Obsidian <span class="scribble">研究筆記課</span></h1>
+        <p class="motto">{liveMeta.motto}</p>
+        <p class="meta">{obsidianCourse.liveDate ? `${liveMeta.subtitle}　${obsidianCourse.liveDate}` : liveMeta.subtitle}</p>
+        <p class="hint">按 → 或空白鍵往下，← 往上，F 切換全螢幕</p>
+      </div>
+    </section>
+
+    <!-- 2. 今天怎麼走 -->
+    <section class="panel">
+      <div class="inner wide">
+        <h2>今天 60 分鐘怎麼走</h2>
+        <ol class="agenda">
+          {
+            liveAgenda.map(([head, what, min], i) => (
+              <li>
+                <span class="ag-no">{i + 1}</span>
+                <b>{head}</b>
+                <span>{what}</span>
+                <small>{min}</small>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="take">不教按鈕背誦，不先跑 ZotMax；今天只看懂<span class="hi">連結、結構、輸出</span>三件事。</p>
+      </div>
+    </section>
+
+    <!-- 3. 兩種人的共同痛點 -->
+    <section class="panel">
+      <div class="inner wide">
+        <h2>同一個問題，在兩種人身上的樣子</h2>
+        <div class="pair roles">
+          <article class="role-card a">
+            <p class="role-tag">{roles.a.name}</p>
+            <ol>
+              {roles.a.scene.map((s) => <li>{s}</li>)}
+            </ol>
+          </article>
+          <article class="role-card b">
+            <p class="role-tag">{roles.b.name}</p>
+            <ol>
+              {roles.b.scene.map((s) => <li>{s}</li>)}
+            </ol>
+          </article>
+        </div>
+        <p class="take">兩邊浪費的都是同一種時間：<span class="hi">把已經做過的事，再做一次。</span></p>
+      </div>
+    </section>
+
+    <!-- 4. 章節 01 -->
+    <section class="panel divider">
+      <div class="inner">
+        <p class="dv-no">01</p>
+        <h2 class="dv-title">先看終點</h2>
+        <svg class="dv-line" viewBox="0 0 600 24" aria-hidden="true">
+          <path d="M4 16 C 120 4, 240 22, 360 10 S 540 6, 596 14" pathLength="1" />
+        </svg>
+        <p class="dv-sub">先看一個寫論文中的研究 vault，再拆解它是怎麼做出來的</p>
+      </div>
+    </section>
+
+    <!-- 5. 終點 vault 裡的三篇真實文獻 -->
+    <section class="panel">
+      <div class="inner wide">
+        <h2>今天示範用的三篇真實跌倒預防文獻</h2>
+        <div class="three-cards">
+          {
+            demoPapers.map((p) => (
+              <article class="paper-card">
+                <p class="angle">{p.angle}</p>
+                <h3>{p.cite}</h3>
+                <p class="paper-meta">{p.journal}・{p.design}</p>
+                <p class="paper-body">{p.finding}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p class="src">皆為開放取用（DOI 見課前準備頁）。終點 vault 筆記依 PubMed 摘要整理，寫論文請對回全文。</p>
+      </div>
+    </section>
+
+    <!-- 6. 現場示範：終點三個畫面 -->
+    <section class="panel kraft">
+      <div class="inner wide">
+        <Art name="laptop-open" size={110} rotate={6} class="pin" />
+        <p class="demo-badge">切到 Obsidian 示範・研究筆記_終點示範</p>
+        <h2>先看三個畫面，不用記怎麼按</h2>
+        <ol class="demo-steps">
+          <li>
+            <b>畫面一：反向連結</b>
+            <span>打開 <code>概念/跌倒.md</code> → 捲到右側「反向連結」：三篇文獻與草稿自動集合。</span>
+          </li>
+          <li>
+            <b>畫面二：Bases 表格</b>
+            <span>打開 <code>文獻表.base</code>：三篇文獻自動排成文獻矩陣，可排序、篩選。</span>
+          </li>
+          <li>
+            <b>畫面三：段落草稿</b>
+            <span>打開 <code>寫作/段落草稿：指引一致，為什麼醫院做不好.md</code>：每一句直接點回原筆記。</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. 章節 02 -->
+    <section class="panel divider">
+      <div class="inner">
+        <p class="dv-no">02</p>
+        <h2 class="dv-title">Obsidian 是什麼</h2>
+        <svg class="dv-line" viewBox="0 0 600 24" aria-hidden="true">
+          <path d="M4 16 C 120 4, 240 22, 360 10 S 540 6, 596 14" pathLength="1" />
+        </svg>
+        <p class="dv-sub">和 Word、Notion 差在哪？為什麼純文字很重要？</p>
+      </div>
+    </section>
+
+    <!-- 8. 比喻：病歷車與病歷夾 -->
+    <section class="panel">
+      <div class="inner wide">
+        <h2>比喻：病歷車與病歷夾</h2>
+        <div class="pair analogy">
+          <article class="idx-card">
+            <h3>醫院裡的病歷車</h3>
+            <p>每份病歷都在資料夾裡，病歷車讓你把整批病歷一起推出來、快速翻找、對照著看。</p>
+          </article>
+          <article class="idx-card accent">
+            <h3>電腦裡的 Obsidian</h3>
+            <p>每一則 <code>.md</code> 筆記都在你自己的電腦資料夾裡；Obsidian 是幫你翻找、連結、整理它的介面。</p>
+          </article>
+        </div>
+        <p class="take">資料存在你的電腦裡，不是存在 Obsidian 公司。</p>
+      </div>
+    </section>
+
+    <!-- 9. Word / Notion / Obsidian 比較 -->
+    <section class="panel">
+      <div class="inner wide">
+        <h2>Word、Notion、Obsidian 怎麼分工</h2>
+        <table class="cmp">
+          <thead>
+            <tr>
+              {toolCompare.cols.map((c) => <th>{c}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              toolCompare.rows.map((r) => (
+                <tr>
+                  <td class="k">{r[0]}</td>
+                  <td>{r[1]}</td>
+                  <td>{r[2]}</td>
+                  <td class="ob">{r[3]}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <p class="take">Word 留著定稿排版，Obsidian 負責把讀過的筆記連起來思考。</p>
+      </div>
+    </section>
+
+    <!-- 10. 純文字三好處 + 示範 -->
+    <section class="panel">
+      <div class="inner wide">
+        <Art name="notebook" size={96} rotate={-6} class="pin" />
+        <h2>為什麼純文字 <code>.md</code> 這麼重要</h2>
+        <div class="three-cards compact">
+          <article class="idx-card">
+            <p class="big-glyph">久</p>
+            <h3>壽命長</h3>
+            <p>純文字檔幾十年來都打得開，適合放會跟著你很久的研究筆記。</p>
+          </article>
+          <article class="idx-card">
+            <p class="big-glyph">搬</p>
+            <h3>可以搬家</h3>
+            <p>換電腦或換軟體，把整個資料夾複製過去就好，不被平台綁住。</p>
+          </article>
+          <article class="idx-card accent">
+            <p class="big-glyph">AI</p>
+            <h3>AI 最容易讀</h3>
+            <p>純文字沒有複雜排版噪音，實體課搭免費網頁版 AI 就能直接讀懂。</p>
+          </article>
+        </div>
+        <p class="demo-bar"><b>現場驗證：</b>右鍵「在系統檔案總管中顯示」→ 用記事本打開 <code>Montero-Odasso 2021...md</code></p>
+      </div>
+    </section>
+
+    <!-- 11. 章節 03 -->
+    <section class="panel divider">
+      <div class="inner">
+        <p class="dv-no">03</p>
+        <h2 class="dv-title">功能一：連結</h2>
+        <svg class="dv-line" viewBox="0 0 600 24" aria-hidden="true">
+          <path d="M4 16 C 120 4, 240 22, 360 10 S 540 6, 596 14" pathLength="1" />
+        </svg>
+        <p class="dv-sub">雙中括號 [[ ]]、反向連結、關係圖</p>
+      </div>
+    </section>
+
+    <!-- 12. 比喻：資料夾是樹，知識是網 -->
+    <section class="panel">
+      <div class="inner wide">
+        <h2>比喻：護理問題與導因，互相指向</h2>
+        <div class="pair analogy">
+          <article class="idx-card">
+            <h3>資料夾是一棵樹</h3>
+            <p>一則筆記只能掛在一根樹枝上。一篇講「醫院跌倒導入策略」的系統性回顧，該放哪個資料夾？</p>
+          </article>
+          <article class="idx-card accent">
+            <h3>知識是一張網</h3>
+            <p>從「跌倒高危險」找得到「步態不穩」；從文獻走到概念，從概念也走得回每一篇文獻。</p>
+          </article>
+        </div>
+        <p class="take">每多連一次 <code>[[ ]]</code>，這則筆記就多一個未來找得到它的入口。</p>
+      </div>
+    </section>
+
+    <!-- 13. 連結三技巧 + 哪些詞值得開筆記 -->
+    <section class="panel">
+      <div class="inner wide">
+        <h2>打 <code>[[ ]]</code> 就連起來：哪些詞值得開筆記？</h2>
+        <div class="tips-row">
+          <div class="tip-pill"><b>先連再建</b> 還沒建的詞也能先連</div>
+          <div class="tip-pill"><b>換顯示字</b> 用 <code>|</code> 改成引用格式</div>
+          <div class="tip-pill"><b>改名不斷線</b> 筆記改名，連結自動更新</div>
+        </div>
+        <table class="cmp small">
+          <thead>
+            <tr>
+              <th>類型</th>
+              <th>研究生的例子</th>
+              <th>老師的例子</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              linkWorthy.map((r) => (
+                <tr>
+                  <td class="k">{r[0]}</td>
+                  <td>{r[1]}</td>
+                  <td>{r[2]}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 14. 比喻：從藥查病人（反向連結） -->
+    <section class="panel">
+      <div class="inner wide">
+        <Art name="magnifier" size={96} rotate={-7} class="pin" />
+        <h2>反向連結：像從藥查正在使用的病人</h2>
+        <div class="pair analogy">
+          <article class="idx-card">
+            <h3>醫囑系統兩邊都查得到</h3>
+            <p>從病人查得到他用了哪些藥；反過來，從一種藥也能查到目前有哪些病人在用。</p>
+          </article>
+          <article class="idx-card accent">
+            <h3>概念筆記自動長出索引</h3>
+            <p>寫筆記時只管往外連，不用手動維護目錄；連忘記打 <code>[[ ]]</code> 的「未連結的提及」也會提醒你補上。</p>
+          </article>
+        </div>
+        <p class="take">文獻回顧的一個小節，常常就從一則概念筆記的反向連結開始。</p>
+      </div>
+    </section>
+
+    <!-- 15. 現場示範：連結三步 -->
+    <section class="panel kraft">
+      <div class="inner wide">
+        <p class="demo-badge">切到 Obsidian 示範・功能一：連結</p>
+        <h2>現場看三個動作</h2>
+        <ol class="demo-steps">
+          <li>
+            <b>雙向連結</b>
+            <span>打開 <code>Spoon 2024</code> → 點進 <code>[[Montero-Odasso 2021]]</code> 對照衛教建議，示範打 <code>[[</code> 自動補全。</span>
+          </li>
+          <li>
+            <b>反向連結</b>
+            <span>打開 <code>概念/跌倒.md</code> 與 <code>方法/PROSPERO.md</code> → 看右欄已連結前後文與未連結提及。</span>
+          </li>
+          <li>
+            <b>關係圖（Graph view）</b>
+            <span>按 <code>Ctrl / Cmd + G</code> → 滑鼠停在「跌倒」與「系統性回顧」上，看三篇文獻如何對話。</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 16. 章節 04 -->
+    <section class="panel divider">
+      <div class="inner">
+        <p class="dv-no">04</p>
+        <h2 class="dv-title">功能二：結構</h2>
+        <svg class="dv-line" viewBox="0 0 600 24" aria-hidden="true">
+          <path d="M4 16 C 120 4, 240 22, 360 10 S 540 6, 596 14" pathLength="1" />
+        </svg>
+        <p class="dv-sub">Properties 欄位、範本、Bases 表格</p>
+      </div>
+    </section>
+
+    <!-- 17. Properties 欄位 -->
+    <section class="panel">
+      <div class="inner wide">
+        <h2>Properties 欄位：像病歷首頁的基本資料</h2>
+        <div class="pair analogy compact">
+          <article class="idx-card">
+            <h3>固定位置，才能統計</h3>
+            <p>病歷首頁有床號、診斷、過敏史；筆記頂端放年份、研究設計、納入數、閱讀狀態，筆記就變成資料。</p>
+          </article>
+          <article class="idx-card accent">
+            <h3>加欄位的三個原則</h3>
+            <ul class="mini-list">
+              {
+                propRules.map(([k, v]) => (
+                  <li>
+                    <b>{k}：</b>{v}
+                  </li>
+                ))
+              }
+            </ul>
+          </article>
+        </div>
+        <p class="src">Properties 以純文字 YAML 存在檔案開頭（兩條 <code>---</code> 之間），換軟體照樣讀得到。</p>
+      </div>
+    </section>
+
+    <!-- 18. 範本 -->
+    <section class="panel">
+      <div class="inner wide">
+        <Art name="highlighter" size={96} rotate={6} class="pin" />
+        <h2>範本：像護理紀錄的固定格式</h2>
+        <div class="pair analogy">
+          <article class="idx-card">
+            <h3>格式固定，力氣留給判斷</h3>
+            <p>護理紀錄有固定架構，不用每次重想要寫哪幾段；寫文獻筆記也一樣，把力氣留在閱讀與思考。</p>
+          </article>
+          <article class="idx-card accent">
+            <h3>套用一次，三樣東西齊全</h3>
+            <ul class="mini-list">
+              <li><b>固定欄位：</b>類型、年份、設計、閱讀狀態（預設待讀）</li>
+              <li><b>固定小標題：</b>問什麼、怎麼做、發現、疑問、關聯</li>
+              <li><b>自動變數：</b><code>{"{{title}}"}</code> 自動帶入檔名</li>
+            </ul>
+          </article>
+        </div>
+        <p class="take">每篇都有一樣的欄位，後面才排得成一張表。</p>
+      </div>
+    </section>
+
+    <!-- 19. Bases 表格 -->
+    <section class="panel">
+      <div class="inner wide">
+        <h2>Bases 表格：像護理站的病人清單</h2>
+        <div class="pair analogy">
+          <article class="idx-card">
+            <h3>病歷一改，清單就跟著變</h3>
+            <p>以前筆記寫一份、Excel 文獻矩陣再抄一份，改了一邊另一邊就過期。</p>
+          </article>
+          <article class="idx-card accent">
+            <h3>資料在筆記裡，表只是看法</h3>
+            <p>Bases 直接抓每則筆記的 Properties 排成表：排序、篩選、換檢視，甚至在表格改字會直接寫回原筆記。</p>
+          </article>
+        </div>
+        <p class="take">同一批文獻，切個檢視就能看全部、只看統合分析、或只看還沒讀完的。</p>
+      </div>
+    </section>
+
+    <!-- 20. 現場示範：結構三步 -->
+    <section class="panel kraft">
+      <div class="inner wide">
+        <p class="demo-badge">切到 Obsidian 示範・功能二：結構</p>
+        <h2>現場看三個動作</h2>
+        <ol class="demo-steps">
+          <li>
+            <b>看欄位與原始碼</b>
+            <span>打開 <code>Xiong 2024</code> 看頂端 Properties，切「原始碼模式」看純文字 YAML。</span>
+          </li>
+          <li>
+            <b>兩秒套用範本</b>
+            <span>按 <code>Ctrl / Cmd + N</code> 開新筆記取名 → <code>Ctrl / Cmd + P</code> 插入 <code>範本/文獻筆記.md</code>。</span>
+          </li>
+          <li>
+            <b>操作 <code>文獻表.base</code></b>
+            <span>切換「有統合分析的」檢視、依納入數排序、現場改一格閱讀狀態再點開原筆記驗證同步。</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 21. 章節 05 -->
+    <section class="panel divider">
+      <div class="inner">
+        <p class="dv-no">05</p>
+        <h2 class="dv-title">功能三：輸出</h2>
+        <svg class="dv-line" viewBox="0 0 600 24" aria-hidden="true">
+          <path d="M4 16 C 120 4, 240 22, 360 10 S 540 6, 596 14" pathLength="1" />
+        </svg>
+        <p class="dv-sub">筆記做了這麼多，怎麼變成報告裡的一段話？</p>
+      </div>
+    </section>
+
+    <!-- 22. 比喻：交班報告 -->
+    <section class="panel">
+      <div class="inner wide">
+        <h2>比喻：交班報告</h2>
+        <div class="pair analogy">
+          <article class="idx-card">
+            <h3>交班不是把病歷唸一遍</h3>
+            <p>好的交班會挑出重點、排好順序，最後講出判斷：這位病人今晚要注意什麼。</p>
+          </article>
+          <article class="idx-card accent">
+            <h3>文獻回顧不是把摘要排一遍</h3>
+            <p>先寫出你的主題句，再把各篇證據接在後面；順序反了，就會寫成「A 說、B 說、C 說」。</p>
+          </article>
+        </div>
+        <p class="take">材料平常就備好，寫作其實是組裝；<span class="hi">主題句永遠是你的。</span></p>
+      </div>
+    </section>
+
+    <!-- 23. 四步驟 + 主題句三寫法 -->
+    <section class="panel">
+      <div class="inner wide">
+        <h2>從筆記組出一段文字：四個步驟</h2>
+        <ol class="flow-four">
+          <li><b>1. 收集</b><span>從概念筆記的反向連結，或 Bases 表挑出相關文獻</span></li>
+          <li><b>2. 排列</b><span>把各篇重點貼到草稿筆記，依相同與不同分組</span></li>
+          <li><b>3. 主題句</b><span>用一句自己的話說出：共同點、差異、或研究缺口</span></li>
+          <li><b>4. 串接</b><span>把各篇證據接在後面，每句保留 <code>[[ ]]</code> 出處與查核清單</span></li>
+        </ol>
+        <p class="take">草稿在 Obsidian 組裝，定稿再貼回 Word 排版。</p>
+      </div>
+    </section>
+
+    <!-- 24. 現場拆解：段落草稿 -->
+    <section class="panel">
+      <div class="inner wide">
+        <p class="demo-badge light">切到 Obsidian 對照・寫作/段落草稿：指引一致，為什麼醫院做不好</p>
+        <h2>一段草稿怎麼從三篇筆記組起來</h2>
+        <ol class="anatomy">
+          {
+            draftAnatomy.map((a) => (
+              <li class={a.tone}>
+                <span class="an-role">{a.role}</span>
+                <span class="an-text">{a.text}</span>
+                <small class="an-src">{a.source}</small>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- 25. 章節 06 -->
+    <section class="panel divider">
+      <div class="inner">
+        <p class="dv-no">06</p>
+        <h2 class="dv-title">實體課見</h2>
+        <svg class="dv-line" viewBox="0 0 600 24" aria-hidden="true">
+          <path d="M4 16 C 120 4, 240 22, 360 10 S 540 6, 596 14" pathLength="1" />
+        </svg>
+        <p class="dv-sub">下一堂 90 分鐘：ZotMax 把 Zotero 帶進 Obsidian，跟 AI 一起讀文獻</p>
+      </div>
+    </section>
+
+    <!-- 26. 實體課前 6 樣準備 -->
+    <section class="panel">
+      <div class="inner wide">
+        <Art name="coffee-to-go" size={96} rotate={6} class="pin" />
+        <h2>實體課之前，請在家先準備這 6 樣</h2>
+        <ol class="prep-grid">
+          {
+            inpersonPrep.map(([head, detail], i) => (
+              <li>
+                <span class="p-no">{i + 1}</span>
+                <div>
+                  <b>{head}</b>
+                  <span>{detail}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="src">大約 20 分鐘。裝不起來也沒關係，人來就好，現場先跟旁邊看一台，課後再補裝。</p>
+      </div>
+    </section>
+
+    <!-- 27. 隱私紅線 -->
+    <section class="panel kraft">
+      <div class="inner wide">
+        <h2>最後一個紅線：不要放進 vault，也不要貼給 AI</h2>
+        <ul class="redlines">
+          {privacyRedlines.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="take">開啟同步或貼給 AI，資料就不只在你電腦裡；一律以醫院、學校與系所規定為準。</p>
+      </div>
+    </section>
+
+    <!-- 28. 收尾 -->
+    <section class="panel cover end-panel">
+      <div class="inner">
+        <Art name="thumbs-up" size={120} rotate={8} class="pin cover-art" />
+        <h2>今天帶走這一句</h2>
+        <p class="motto"><span class="hi">{liveMeta.takeaway}</span></p>
+        <div class="end-links">
+          <a class="btn btn-primary" href={url("/prep/#end")} target="_blank" rel="noopener">下載終點 vault 與課前準備</a>
+          <a class="btn btn-quiet" href={url("/#lessons")} target="_blank" rel="noopener">看 17 堂課後簡報</a>
+        </div>
+        <p class="hint">有問題歡迎在聊天室打字，或直接開麥克風問。</p>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-live]");
+  if (root) {
+    const panels = [...root.querySelectorAll<HTMLElement>(".panel")];
+    const count = root.querySelector<HTMLOutputElement>("[data-count]");
+    const bar = root.querySelector<HTMLElement>("[data-progress]");
+    const html = document.documentElement;
+    const wide = matchMedia("(min-width: 56rem)");
+    let current = 0;
+
+    panels.forEach((p) => {
+      p.querySelectorAll<HTMLElement>(".inner > *").forEach((el, i) => el.style.setProperty("--i", String(i)));
+      p.querySelectorAll<HTMLElement>("li, tr").forEach((el) => {
+        const sib = [...(el.parentElement?.children ?? [])].indexOf(el);
+        el.style.setProperty("--j", String(sib));
+      });
+    });
+
+    const paint = () => {
+      if (count) count.value = `${current + 1} / ${panels.length}`;
+      if (bar) bar.style.width = `${((current + 1) / panels.length) * 100}%`;
+    };
+
+    let leaveTimer = 0;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+    const stage = (i: number, dir: number) => {
+      const prev = panels[current];
+      current = Math.max(0, Math.min(panels.length - 1, i));
+      const next = panels[current];
+      clearTimeout(leaveTimer);
+      panels.forEach((p) => {
+        if (p !== next) p.classList.remove("is-active", "leave-left", "leave-right", "from-left", "from-right");
+      });
+      if (prev !== next && !reduced.matches) {
+        prev.classList.add(dir > 0 ? "leave-left" : "leave-right");
+        leaveTimer = window.setTimeout(() => prev.classList.remove("leave-left", "leave-right"), 500);
+      }
+      next.classList.remove("leave-left", "leave-right", "from-left", "from-right");
+      if (!reduced.matches) next.classList.add(dir >= 0 ? "from-right" : "from-left");
+      void next.offsetWidth;
+      next.classList.add("is-active");
+      history.replaceState(null, "", `#${current + 1}`);
+      paint();
+    };
+
+    const show = (i: number) => {
+      if (html.classList.contains("stage")) stage(i, i >= current ? 1 : -1);
+      else {
+        current = Math.max(0, Math.min(panels.length - 1, i));
+        panels[current].scrollIntoView({
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+    };
+    (window as any).__go = show;
+
+    const seen = new IntersectionObserver(
+      (entries) => {
+        if (html.classList.contains("stage")) return;
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            current = panels.indexOf(e.target as HTMLElement);
+            panels.forEach((p) => p.classList.toggle("is-active", p === e.target));
+            paint();
+          }
+        }
+      },
+      { threshold: 0.45 },
+    );
+
+    const setMode = () => {
+      const start = Math.max(0, Math.min(panels.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+      if (wide.matches) {
+        html.classList.add("stage");
+        panels.forEach((p) => p.classList.remove("is-active"));
+        current = start;
+        panels[current].classList.add("is-active");
+        paint();
+      } else {
+        html.classList.remove("stage");
+        panels.forEach((p) => seen.observe(p));
+        paint();
+      }
+    };
+    setMode();
+    wide.addEventListener("change", () => location.reload());
+
+    root.querySelector("[data-next]")?.addEventListener("click", () => show(current + 1));
+    root.querySelector("[data-prev]")?.addEventListener("click", () => show(current - 1));
+
+    document.addEventListener("keydown", (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest("summary, a, button, input, textarea")) return;
+      if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key)) {
+        e.preventDefault();
+        show(current + 1);
+      } else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) {
+        e.preventDefault();
+        show(current - 1);
+      } else if (e.key === "Home") {
+        show(0);
+      } else if (e.key === "End") {
+        show(panels.length - 1);
+      } else if (e.key === "f" || e.key === "F") {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen?.();
+      }
+    });
+
+    let sx = 0;
+    document.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
+    document.addEventListener("touchend", (e) => {
+      if (!html.classList.contains("stage")) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 60) show(current + (dx < 0 ? 1 : -1));
+    });
+  }
+</script>
+
+<style>
+  :global(html:has(.live)) {
+    scroll-snap-type: y mandatory;
+  }
+  :global(html.stage) {
+    scroll-snap-type: none;
+    overflow: hidden;
+  }
+  :global(html.stage) .panel {
+    position: fixed;
+    inset: 0;
+    min-height: 0;
+    height: 100vh;
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+  :global(html.stage) .panel.is-active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+  }
+  :global(html.stage) .panel.is-active .inner {
+    animation: page-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  :global(html.stage) .panel.is-active.from-left .inner {
+    animation-name: page-in-left;
+  }
+  :global(html.stage) .panel.leave-left,
+  :global(html.stage) .panel.leave-right {
+    visibility: visible;
+    opacity: 1;
+    z-index: 1;
+  }
+  :global(html.stage) .panel.leave-left .inner {
+    animation: page-out-left 0.45s ease-in both;
+  }
+  :global(html.stage) .panel.leave-right .inner {
+    animation: page-out-right 0.45s ease-in both;
+  }
+  @keyframes page-in {
+    from {
+      transform: translateX(6vw) rotate(1.2deg) scale(0.97);
+      opacity: 0;
+    }
+  }
+  @keyframes page-in-left {
+    from {
+      transform: translateX(-6vw) rotate(-1.2deg) scale(0.97);
+      opacity: 0;
+    }
+  }
+  @keyframes page-out-left {
+    to {
+      transform: translateX(-10vw) rotate(-2.5deg) scale(0.95);
+      opacity: 0;
+    }
+  }
+  @keyframes page-out-right {
+    to {
+      transform: translateX(10vw) rotate(2.5deg) scale(0.95);
+      opacity: 0;
+    }
+  }
+  .panel.is-active .inner > * {
+    animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(0.1s + var(--i, 0) * 0.06s);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel *,
+    .panel .inner,
+    .panel .inner > * {
+      animation: none !important;
+    }
+  }
+
+  .topbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 5px;
+    z-index: 6;
+    background: color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  .topbar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--marker);
+    transition: width 0.4s ease;
+  }
+
+  .live {
+    --big: clamp(1.75rem, min(3.8vw, 5.4vh), 3.35rem);
+    --mid: clamp(1.25rem, min(2.3vw, 3.4vh), 2.1rem);
+    --body: clamp(1.02rem, min(1.65vw, 2.55vh), 1.55rem);
+  }
+  .panel {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding: clamp(3rem, 5.5vh, 4.2rem) clamp(0.9rem, 2.5vw, 2.4rem) clamp(0.9rem, 2vh, 1.8rem);
+    scroll-snap-align: start;
+  }
+  .inner {
+    position: relative;
+    width: min(100%, 66rem);
+    margin-inline: auto;
+    padding: clamp(1.1rem, 2.8vh, 2.4rem) clamp(1.3rem, 3.5vw, 3rem);
+    background: var(--grain), var(--surface);
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+    font-size: var(--body);
+    line-height: 1.55;
+  }
+  .inner.wide {
+    width: min(100%, 84rem);
+  }
+  .panel:nth-of-type(odd) .inner {
+    rotate: -0.25deg;
+  }
+  .panel:nth-of-type(even) .inner {
+    rotate: 0.2deg;
+  }
+  .panel.kraft .inner {
+    background: var(--grain), var(--kraft);
+  }
+  .panel.cover .inner,
+  .panel.divider .inner {
+    background: none;
+    box-shadow: none;
+    rotate: 0deg;
+  }
+  .inner :global(.pin) {
+    position: absolute;
+    right: clamp(0.8rem, 2vw, 1.8rem);
+    top: clamp(-2rem, -3vh, -1rem);
+    pointer-events: none;
+  }
+  .inner :global(.cover-art) {
+    top: -1rem;
+    right: 0;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, min(7.5vw, 11vh), 6.2rem);
+    line-height: 1.12;
+  }
+  h2 {
+    font-size: var(--big);
+    line-height: 1.22;
+    margin-bottom: 0.45em;
+  }
+  h3 {
+    font-size: clamp(1.2rem, min(2vw, 3vh), 1.75rem);
+    line-height: 1.3;
+    margin-bottom: 0.3em;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    padding: 0.05em 0.35em;
+    background: var(--paper);
+    border-radius: 4px;
+  }
+  .panel.kraft code {
+    background: color-mix(in srgb, var(--surface) 75%, transparent);
+  }
+
+  .motto {
+    margin-top: 0.65em;
+    font-size: clamp(1.4rem, min(3.2vw, 4.8vh), 2.6rem);
+    line-height: 1.4;
+    max-width: 28em;
+  }
+  .meta {
+    margin-top: 1em;
+    color: var(--red);
+    font-weight: 700;
+    font-size: var(--mid);
+  }
+  .hint {
+    margin-top: 2em;
+    color: var(--muted);
+    font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  }
+  .take {
+    margin-top: 0.9em;
+    font-size: var(--mid);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .src {
+    margin-top: 0.8em;
+    color: var(--muted);
+    font-size: clamp(0.88rem, min(1.25vw, 2vh), 1.15rem);
+    line-height: 1.45;
+  }
+
+  /* 章節頁 */
+  .dv-no {
+    font-size: clamp(5rem, min(18vw, 28vh), 13rem);
+    line-height: 0.9;
+    font-weight: 700;
+    color: var(--marker);
+    letter-spacing: -0.04em;
+  }
+  .dv-title {
+    font-size: clamp(2.4rem, min(6.5vw, 10vh), 5.4rem) !important;
+    margin: 0.1em 0 0 !important;
+  }
+  .dv-line {
+    width: min(60%, 34rem);
+    height: auto;
+    display: block;
+    margin: 0.2em 0 0.55em;
+  }
+  .dv-line path {
+    fill: none;
+    stroke: var(--marker);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+  }
+  .panel.is-active .dv-line path {
+    animation: draw 0.9s ease-out 0.35s both;
+  }
+  .dv-sub {
+    font-size: var(--mid);
+    color: var(--muted);
+    max-width: 30em;
+  }
+
+  /* 議程 */
+  .agenda {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .agenda li {
+    display: grid;
+    grid-template-columns: 2rem minmax(9em, 13em) minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.4rem 1rem;
+    padding: clamp(0.32rem, 0.85vh, 0.6rem) 0;
+    border-bottom: 1.5px solid var(--rule);
+  }
+  .ag-no {
+    color: var(--blue);
+    font-weight: 700;
+  }
+  .agenda small {
+    color: var(--marker-deep);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* 雙欄比喻／身分卡 */
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.9rem, 2vw, 1.6rem);
+  }
+  .role-card,
+  .idx-card,
+  .paper-card {
+    padding: clamp(0.95rem, 2.2vh, 1.5rem) clamp(1rem, 2vw, 1.5rem);
+    background:
+      linear-gradient(var(--rule-red), var(--rule-red)) 0 0.7rem / 100% 2px no-repeat,
+      var(--card);
+    box-shadow: var(--shadow);
+    border-radius: 2px;
+  }
+  .role-card {
+    padding-top: 1.35rem;
+  }
+  .role-tag {
+    display: inline-block;
+    padding: 0.1em 0.65em;
+    border-radius: var(--wob-a);
+    font-weight: 700;
+    margin-bottom: 0.55em;
+  }
+  .role-card.a .role-tag {
+    background: var(--grape-soft);
+    color: var(--grape);
+  }
+  .role-card.b .role-tag {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+  .role-card ol {
+    margin: 0;
+    padding-left: 1.25em;
+  }
+  .role-card li + li {
+    margin-top: 0.4em;
+  }
+
+  .idx-card {
+    padding-top: 1.35rem;
+  }
+  .idx-card.accent {
+    background:
+      linear-gradient(var(--blue), var(--blue)) 0 0.7rem / 100% 2px no-repeat,
+      var(--card);
+  }
+  .idx-card.accent h3 {
+    color: var(--blue);
+  }
+
+  /* 三欄卡片 */
+  .three-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.8rem, 1.8vw, 1.4rem);
+  }
+  .paper-card {
+    padding-top: 1.25rem;
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+  }
+  .angle {
+    display: inline-block;
+    justify-self: start;
+    padding: 0.05em 0.55em;
+    background: var(--sticky);
+    font-size: 0.85em;
+    font-weight: 700;
+  }
+  .paper-meta {
+    font-size: 0.85em;
+    color: var(--blue);
+  }
+  .paper-body {
+    font-size: 0.92em;
+    line-height: 1.5;
+  }
+  .big-glyph {
+    font-size: clamp(1.8rem, min(3.4vw, 5vh), 2.8rem);
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 0.2em;
+  }
+  .demo-bar {
+    margin-top: 1em;
+    padding: 0.55em 0.9em;
+    background: var(--sticky);
+    border-radius: 2px;
+    font-size: 0.92em;
+  }
+
+  /* 現場示範卡 */
+  .demo-badge {
+    display: inline-block;
+    padding: 0.15em 0.7em;
+    margin-bottom: 0.45em;
+    background: var(--ink);
+    color: #fbf6e9;
+    border-radius: var(--wob-a);
+    font-size: 0.82em;
+    font-weight: 700;
+  }
+  .demo-badge.light {
+    background: var(--blue);
+  }
+  .demo-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(0.6rem, 1.4vh, 1rem);
+  }
+  .demo-steps li {
+    display: grid;
+    grid-template-columns: minmax(7em, 11em) minmax(0, 1fr);
+    gap: 0.4rem 1.1rem;
+    padding: clamp(0.65rem, 1.5vh, 1rem) 1rem;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    border-radius: 2px;
+    align-items: baseline;
+  }
+  .demo-steps b {
+    color: var(--blue);
+  }
+
+  /* 比較表 */
+  .cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(0.9rem, min(1.45vw, 2.2vh), 1.35rem);
+    line-height: 1.4;
+  }
+  .cmp th,
+  .cmp td {
+    padding: clamp(0.35rem, 0.9vh, 0.65rem) 0.7rem;
+    border-bottom: 1.5px solid var(--rule);
+    text-align: left;
+    vertical-align: top;
+  }
+  .cmp thead th {
+    border-bottom: 2px solid var(--ink);
+    color: var(--muted);
+  }
+  .cmp .k {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .cmp .ob {
+    background: color-mix(in srgb, var(--hi) 26%, transparent);
+    font-weight: 700;
+  }
+
+  .tips-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-bottom: 0.9rem;
+  }
+  .tip-pill {
+    padding: 0.45rem 0.75rem;
+    background: var(--sticky);
+    font-size: 0.88em;
+    line-height: 1.4;
+  }
+  .tip-pill b {
+    color: var(--ink);
+    margin-right: 0.25em;
+  }
+
+  .mini-list {
+    margin: 0;
+    padding-left: 1.2em;
+    font-size: 0.94em;
+  }
+  .mini-list li + li {
+    margin-top: 0.35em;
+  }
+
+  /* 四步驟 */
+  .flow-four {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .flow-four li {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    padding: 1.2rem 0.95rem 0.95rem;
+    background:
+      linear-gradient(var(--rule-red), var(--rule-red)) 0 0.7rem / 100% 2px no-repeat,
+      var(--card);
+    box-shadow: var(--shadow);
+  }
+  .flow-four b {
+    color: var(--blue);
+    font-size: 1.15em;
+  }
+
+  /* 段落草稿解剖 */
+  .anatomy {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(0.35rem, 0.85vh, 0.65rem);
+  }
+  .anatomy li {
+    display: grid;
+    grid-template-columns: minmax(9em, 12.5em) minmax(0, 1fr);
+    gap: 0.15rem 1rem;
+    padding: clamp(0.4rem, 1vh, 0.65rem) 0.85rem;
+    background: var(--card);
+    border-left: 5px solid var(--blue);
+    font-size: clamp(0.88rem, min(1.38vw, 2.05vh), 1.25rem);
+    line-height: 1.4;
+  }
+  .anatomy li.claim {
+    border-left-color: var(--marker);
+    background: color-mix(in srgb, var(--hi) 35%, var(--card));
+  }
+  .anatomy li.gap {
+    border-left-color: var(--green);
+    background: var(--paper);
+  }
+  .an-role {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .an-src {
+    grid-column: 2;
+    color: var(--muted);
+    font-size: 0.85em;
+  }
+
+  /* 實體課準備 6 格 */
+  .prep-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.55rem, 1.3vh, 0.95rem);
+  }
+  .prep-grid li {
+    display: grid;
+    grid-template-columns: 2.1rem minmax(0, 1fr);
+    gap: 0.6rem;
+    padding: clamp(0.55rem, 1.3vh, 0.85rem) 0.9rem;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    align-items: start;
+  }
+  .p-no {
+    color: var(--blue);
+    font-size: 1.35em;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .prep-grid b {
+    display: block;
+    margin-bottom: 0.15em;
+  }
+  .prep-grid span {
+    display: block;
+    font-size: 0.88em;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* 隱私紅線 */
+  .redlines {
+    margin: 0.3em 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: clamp(0.55rem, 1.3vh, 0.9rem);
+  }
+  .redlines li {
+    padding: clamp(0.6rem, 1.4vh, 0.9rem) 1.1rem;
+    background: var(--surface);
+    border-left: 6px solid var(--red);
+    box-shadow: var(--shadow);
+    font-weight: 700;
+  }
+
+  .end-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.4rem;
+  }
+
+  /* 導覽列 */
+  .live-nav {
+    position: fixed;
+    right: 1rem;
+    top: 0.75rem;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.5rem;
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--wob-a);
+    font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+  }
+  .live-nav .home {
+    color: inherit;
+    padding-inline: 0.4rem;
+    text-decoration: none;
+  }
+  .live-nav .home:hover {
+    text-decoration: underline;
+  }
+  .live-nav button {
+    min-width: 2.2rem;
+    min-height: 2.2rem;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 1.15rem;
+    cursor: pointer;
+  }
+  .live-nav button:hover {
+    background: var(--paper);
+  }
+  .live-nav output {
+    min-width: 4.4em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 56rem) {
+    :global(html:has(.live)) {
+      scroll-snap-type: none;
+    }
+    .panel {
+      min-height: 0;
+      padding: 1.6rem 0.9rem;
+    }
+    .panel:first-of-type {
+      padding-top: 4.5rem;
+    }
+    .pair,
+    .three-cards,
+    .tips-row,
+    .flow-four,
+    .prep-grid {
+      grid-template-columns: 1fr;
+    }
+    .agenda li {
+      grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+    }
+    .agenda li span:nth-child(3) {
+      grid-column: 2 / -1;
+      color: var(--muted);
+    }
+    .demo-steps li,
+    .anatomy li {
+      grid-template-columns: 1fr;
+    }
+    .an-src {
+      grid-column: 1;
+    }
+    .cmp {
+      display: block;
+      overflow-x: auto;
+    }
+    .inner :global(.pin),
+    .live-nav .home {
+      display: none;
+    }
+  }
+  @media print {
+    .live-nav,
+    .hint,
+    .topbar {
+      display: none;
+    }
+    .panel {
+      min-height: 0;
+      break-inside: avoid;
+    }
+  }
+</style>

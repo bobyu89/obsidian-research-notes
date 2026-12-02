@@ -200,15 +200,18 @@ const total = (flow: [string, number][]) => flow.reduce((n, [, m]) => n + m, 0);
                 ))
               }
             </ol>
-            {
-              obsidianCourse.meetUrl ? (
-                <a class="btn btn-primary" href={obsidianCourse.meetUrl} target="_blank" rel="noopener">
-                  加入 Google Meet 線上課
-                </a>
-              ) : (
-                <p class="pending">Google Meet 連結即將公布，公布後會出現在這裡。</p>
-              )
-            }
+            <div class="live-actions">
+              {
+                obsidianCourse.meetUrl ? (
+                  <a class="btn btn-primary" href={obsidianCourse.meetUrl} target="_blank" rel="noopener">
+                    加入 Google Meet 線上課
+                  </a>
+                ) : (
+                  <p class="pending">Google Meet 連結即將公布，公布後會出現在這裡。</p>
+                )
+              }
+              <a class="btn btn-quiet" href={url("/live/")}>線上課投影頁</a>
+            </div>
             <p class="pending">這堂是示範課，看懂就好，不用跟著做。想邊看邊試，先裝好 Obsidian。<a href={url("/prep/")}>課前準備</a></p>
           </article>
           <article id="workshop">
@@ -724,6 +727,16 @@ const total = (flow: [string, number][]) => flow.reduce((n, [, m]) => n + m, 0);
   .flow .min,
   .pending {
     color: var(--muted);
+  }
+  .live-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 1rem;
+  }
+  .live-actions .pending {
+    margin: 0;
   }
   :global(article:target) h3 {
     color: var(--blue-deep);
